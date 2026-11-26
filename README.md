@@ -25,3 +25,68 @@ Kestrel_Warranty_Claim_Review/
 ├── data/                    # Place supplied CSVs here locally (git-ignored per Policy §10)
 └── tests/
     └── test_pipeline.py     # Automated unit & integration tests
+
+KESTREL HOME - PRE-PAYOUT WARRANTY CLAIM REVIEW (VARIANT C)
+==========================================================
+Repository: https://github.com/wprathmesh/kestrel-warranty-claim-review
+
+1. PROJECT OVERVIEW
+-------------------
+This project provides a local pre-payout warranty fraud risk-scoring API
+(FastAPI), an investigator workbench UI (Streamlit), an out-of-time
+validation and training pipeline, and an executive memo for Kestrel Home
+Appliances.
+
+Key findings from the data pack:
+
+- The investigation desk can review up to 40 claims per month, and holding a
+  genuine claim for review carries an average Rs 380 goodwill cost (alongside
+  blended contact overhead under Policy §4). Ranking claims by risk score
+  protects net savings per review rather than relying on raw overall accuracy
+  or automatic rejections.
+
+- After the 1 May 2026 policy shift (auto-approving claims under Rs 2,000
+  without inspection), fraud shifted toward smaller claims with notable
+  clustering just below Rs 2,000 (including Rs 1,995) across high-velocity
+  outlets.
+
+- Most newly onboarded partners are clean: 38 of 46 partners onboarded in the
+  past year have zero confirmed fraud.
+
+- Scoring runs 100% locally in scikit-learn with zero paid API keys or
+  external LLM calls (Rs 0.00 API cost).
+
+2. INSTALLATION & SETUP
+-----------------------
+Open a terminal in the project directory:
+  cd /c/Users/PRATHAMESH/Kestrel_Warranty_Claim_Review
+
+Create and activate a virtual environment:
+  python -m venv .venv
+  source .venv/Scripts/activate     # Windows PowerShell: .\.venv\Scripts\Activate.ps1
+                                    # Windows CMD: .venv\Scripts\activate.bat
+
+Install required packages:
+  pip install -r requirements.txt
+
+3. HOW TO RUN
+-------------
+Step 1: Place train.csv, test_unlabelled.csv, partners.csv, products.csv, and
+        sample_submission.csv inside data/ (ignored by Git per Policy §10).
+
+Step 2: Train the model and generate predictions.csv:
+  python train.py
+
+Step 3: Run automated unit and integration tests:
+  python -m unittest discover -s tests -v
+
+Step 4: Start the FastAPI server (Terminal 1):
+ uvicorn api:app --host 127.0.0.1 --port 8000
+
+Step 5: Start the Streamlit UI (Terminal 2):
+streamlit run app.py
+
+4. DATA PRIVACY NOTE
+--------------------
+Per Kestrel Operations Policy §10, raw datasets under data/ and model files under models/ are excluded from Git via .gitignore.
+
